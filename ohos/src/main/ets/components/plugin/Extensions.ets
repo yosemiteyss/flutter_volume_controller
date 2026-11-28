@@ -1,4 +1,4 @@
-import { AVVolumePanel } from '@kit.AudioKit'
+import { audio, AVVolumePanel } from '@kit.AudioKit'
 import { BuilderNode, NodeController, UIContext } from '@kit.ArkUI'
 import { common } from '@kit.AbilityKit';
 
@@ -39,6 +39,9 @@ export class VolumePanelNode extends NodeController {
   private initializing: boolean = false;
   private disposed: boolean = false;
   private retryTimer?: number;
+  private audioManager: audio.AudioManager = audio.getAudioManager();
+  private audioVolumeManager: audio.AudioVolumeManager = this.audioManager.getVolumeManager();
+  private streamUsage: audio.StreamUsage = audio.StreamUsage.STREAM_USAGE_MOVIE;
 
   constructor(ctx?: common.UIAbilityContext) {
     super();
@@ -102,7 +105,14 @@ export class VolumePanelNode extends NodeController {
    * @param vol - AVVolumePanel receive volume from 0 to 15
    */
   changeVolume(vol: number) {
-    this.volumeParams.volume = Math.round(vol);
+    const target = Math.round(vol);
+    if (target === this.volumeParams.volume) {
+      this.volumeParams.volume = this.audioVolumeManager.getVolumeByStream(this.streamUsage);
+      if (target !== this.volumeParams.volume) {
+        this.node?.update(this.volumeParams);
+      }
+    }
+    this.volumeParams.volume = target;
     if (this.node) {
       this.node.update(this.volumeParams);
       return;
