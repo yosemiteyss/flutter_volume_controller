@@ -1,11 +1,11 @@
 name: flutter_volume_controller
 description: A Flutter plugin to control system volume and listen for volume changes on different platforms.
-version: 2.0.2
+version: 2.0.3
 homepage: https://github.com/yosemiteyss/flutter_volume_controller
 
 environment:
-  sdk: ">=3.9.0 <4.0.0"
-  flutter: ">=3.35.0"
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
