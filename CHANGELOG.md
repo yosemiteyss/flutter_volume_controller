@@ -1,3 +1,7 @@
+## 2.0.3
+* Update minimum flutter sdk to 3.44.0.
+* android: stop applying the Kotlin Gradle Plugin and use built-in Kotlin.
+
 ## 2.0.2
 * Update minimum flutter sdk to 3.35.0.
 * android: add built-in kotlin support.
